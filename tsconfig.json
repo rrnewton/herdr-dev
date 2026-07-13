@@ -28,6 +28,7 @@
     "declaration": true,
     "sourceMap": true,
     "removeComments": false,
+    "noEmitOnError": true,
 
     /* Interop */
     "esModuleInterop": true,

@@ -8,17 +8,21 @@ TSC := ./node_modules/.bin/tsc
 
 .DEFAULT_GOAL := all
 
-.PHONY: all typecheck build clean
+.PHONY: all deps typecheck build clean
 
 ## all: typecheck then build (default target)
 all: typecheck build
+
+## deps: install project dependencies
+deps:
+	npm install
 
 ## typecheck: run the TypeScript type checker without emitting output
 typecheck:
 	$(TSC) --noEmit
 
-## build: compile TypeScript sources to dist/
-build:
+## build: type-check, then compile TypeScript sources to dist/
+build: typecheck
 	$(TSC)
 
 ## clean: remove build artifacts

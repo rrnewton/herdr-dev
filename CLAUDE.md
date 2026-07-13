@@ -15,12 +15,13 @@ herdr is a **TypeScript** project. Build and check tasks are orchestrated with a
 | Command          | What it does                                              |
 | ---------------- | -------------------------------------------------------- |
 | `make`           | Default target: runs `typecheck` then `build`.           |
+| `make deps`      | Installs dependencies (`npm install`).                   |
 | `make typecheck` | Runs the type checker (`tsc --noEmit`), no output emitted. |
-| `make build`     | Compiles `src/` to `dist/` (`tsc`).                      |
+| `make build`     | Type-checks, then compiles `src/` to `dist/` (`tsc`).    |
 | `make clean`     | Removes build artifacts (`dist/`).                       |
 
 The Makefile invokes the locally-installed compiler at
-`./node_modules/.bin/tsc`, so run `npm install` (or `make`'s deps) once after
+`./node_modules/.bin/tsc`, so run `npm install` (or `make deps`) once after
 cloning. Do **not** rely on a global `tsc`.
 
 ### Always typecheck before committing
@@ -40,13 +41,15 @@ functions.
 
 ```
 herdr/
-├── src/            # TypeScript source (entry point: src/index.ts)
-├── dist/           # Compiled output (gitignored)
-├── node_modules/   # Dependencies (gitignored)
-├── Makefile        # Build orchestration — the canonical entry point
-├── tsconfig.json   # Strict compiler configuration
-├── package.json    # Package metadata + dev dependencies
-└── CLAUDE.md       # This file
+├── src/                # TypeScript source (entry point: src/index.ts)
+├── dist/               # Compiled output (gitignored)
+├── node_modules/       # Dependencies (gitignored)
+├── Makefile            # Build orchestration — the canonical entry point
+├── tsconfig.json       # Strict compiler configuration
+├── package.json        # Package metadata + dev dependencies
+├── package-lock.json   # Locked dependency versions
+├── .gitignore          # Ignored paths (node_modules/, dist/, …)
+└── CLAUDE.md           # This file
 ```
 
 - New source files go under `src/`. Mirror the runtime layout in `dist/`.
