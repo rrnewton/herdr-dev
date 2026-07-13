@@ -1,0 +1,17 @@
+{
+  "name": "herdr",
+  "version": "0.1.0",
+  "description": "A TypeScript project using Makefile-based build orchestration.",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.0",
+    "typescript": "^5.4.5"
+  }
+}
